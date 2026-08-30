@@ -1,0 +1,205 @@
+[
+	{
+		"uuid": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+		"name": "Astra",
+		"role": "Contrôleur",
+		"color": "#26146c",
+		"icon": "agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf.png"
+	},
+	{
+		"uuid": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417",
+		"name": "Brimstone",
+		"role": "Contrôleur",
+		"color": "#363c4f",
+		"icon": "agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417.png"
+	},
+	{
+		"uuid": "1dbf2edd-4729-0984-3115-daa5eed44993",
+		"name": "Clove",
+		"role": "Contrôleur",
+		"color": "#4b1d80",
+		"icon": "agents/1dbf2edd-4729-0984-3115-daa5eed44993.png"
+	},
+	{
+		"uuid": "95b78ed7-4637-86d9-7e41-71ba8c293152",
+		"name": "Harbor",
+		"role": "Contrôleur",
+		"color": "#275146",
+		"icon": "agents/95b78ed7-4637-86d9-7e41-71ba8c293152.png"
+	},
+	{
+		"uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+		"name": "Miks",
+		"role": "Contrôleur",
+		"color": "#462b75",
+		"icon": "agents/7c8a4701-4de6-9355-b254-e09bc2a34b72.png"
+	},
+	{
+		"uuid": "8e253930-4c05-31dd-1b6c-968525494517",
+		"name": "Omen",
+		"role": "Contrôleur",
+		"color": "#433178",
+		"icon": "agents/8e253930-4c05-31dd-1b6c-968525494517.png"
+	},
+	{
+		"uuid": "707eab51-4836-f488-046a-cda6bf494859",
+		"name": "Viper",
+		"role": "Contrôleur",
+		"color": "#1a5f46",
+		"icon": "agents/707eab51-4836-f488-046a-cda6bf494859.png"
+	},
+	{
+		"uuid": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c",
+		"name": "Iso",
+		"role": "Duelliste",
+		"color": "#30336e",
+		"icon": "agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c.png"
+	},
+	{
+		"uuid": "add6443a-41bd-e414-f6ad-e58d267f4e95",
+		"name": "Jett",
+		"role": "Duelliste",
+		"color": "#25607a",
+		"icon": "agents/add6443a-41bd-e414-f6ad-e58d267f4e95.png"
+	},
+	{
+		"uuid": "bb2a4828-46eb-8cd1-e765-15848195d751",
+		"name": "Neon",
+		"role": "Duelliste",
+		"color": "#413476",
+		"icon": "agents/bb2a4828-46eb-8cd1-e765-15848195d751.png"
+	},
+	{
+		"uuid": "eb93336a-449b-9c1b-0a54-a891f7921d69",
+		"name": "Phoenix",
+		"role": "Duelliste",
+		"color": "#74321c",
+		"icon": "agents/eb93336a-449b-9c1b-0a54-a891f7921d69.png"
+	},
+	{
+		"uuid": "f94c3b30-42be-e959-889c-5aa313dba261",
+		"name": "Raze",
+		"role": "Duelliste",
+		"color": "#742e1e",
+		"icon": "agents/f94c3b30-42be-e959-889c-5aa313dba261.png"
+	},
+	{
+		"uuid": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc",
+		"name": "Reyna",
+		"role": "Duelliste",
+		"color": "#662d62",
+		"icon": "agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc.png"
+	},
+	{
+		"uuid": "df1cb487-4902-002e-5c17-d28e83e78588",
+		"name": "Waylay",
+		"role": "Duelliste",
+		"color": "#482e61",
+		"icon": "agents/df1cb487-4902-002e-5c17-d28e83e78588.png"
+	},
+	{
+		"uuid": "7f94d92c-4234-0a36-9646-3a87eb8b5c89",
+		"name": "Yoru",
+		"role": "Duelliste",
+		"color": "#222b67",
+		"icon": "agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89.png"
+	},
+	{
+		"uuid": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+		"name": "Breach",
+		"role": "Initiateur",
+		"color": "#81331a",
+		"icon": "agents/5f8d3a7f-467b-97f3-062c-13acf203c006.png"
+	},
+	{
+		"uuid": "dade69b4-4f5a-8528-247b-219e5a1facd6",
+		"name": "Fade",
+		"role": "Initiateur",
+		"color": "#1d2846",
+		"icon": "agents/dade69b4-4f5a-8528-247b-219e5a1facd6.png"
+	},
+	{
+		"uuid": "e370fa57-4757-3604-3648-499e1f642d3f",
+		"name": "Gekko",
+		"role": "Initiateur",
+		"color": "#371c5c",
+		"icon": "agents/e370fa57-4757-3604-3648-499e1f642d3f.png"
+	},
+	{
+		"uuid": "601dbbe7-43ce-be57-2a40-4abd24953621",
+		"name": "KAY/O",
+		"role": "Initiateur",
+		"color": "#1c2a69",
+		"icon": "agents/601dbbe7-43ce-be57-2a40-4abd24953621.png"
+	},
+	{
+		"uuid": "6f2a04ca-43e0-be17-7f36-b3908627744d",
+		"name": "Skye",
+		"role": "Initiateur",
+		"color": "#436a51",
+		"icon": "agents/6f2a04ca-43e0-be17-7f36-b3908627744d.png"
+	},
+	{
+		"uuid": "320b2a48-4d9b-a075-30f1-1f93a9b638fa",
+		"name": "Sova",
+		"role": "Initiateur",
+		"color": "#355285",
+		"icon": "agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa.png"
+	},
+	{
+		"uuid": "b444168c-4e35-8076-db47-ef9bf368f384",
+		"name": "Tejo",
+		"role": "Initiateur",
+		"color": "#80451b",
+		"icon": "agents/b444168c-4e35-8076-db47-ef9bf368f384.png"
+	},
+	{
+		"uuid": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7",
+		"name": "Chamber",
+		"role": "Sentinelle",
+		"color": "#20435b",
+		"icon": "agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7.png"
+	},
+	{
+		"uuid": "117ed9e3-49f3-6512-3ccf-0cada7e3823b",
+		"name": "Cypher",
+		"role": "Sentinelle",
+		"color": "#2f5078",
+		"icon": "agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b.png"
+	},
+	{
+		"uuid": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235",
+		"name": "Deadlock",
+		"role": "Sentinelle",
+		"color": "#425495",
+		"icon": "agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235.png"
+	},
+	{
+		"uuid": "1e58de9c-4950-5125-93e9-a0aee9f98746",
+		"name": "Killjoy",
+		"role": "Sentinelle",
+		"color": "#522162",
+		"icon": "agents/1e58de9c-4950-5125-93e9-a0aee9f98746.png"
+	},
+	{
+		"uuid": "569fdd95-4d10-43ab-ca70-79becc718b46",
+		"name": "Sage",
+		"role": "Sentinelle",
+		"color": "#1f5148",
+		"icon": "agents/569fdd95-4d10-43ab-ca70-79becc718b46.png"
+	},
+	{
+		"uuid": "92eeef5d-43b5-1d4a-8d03-b3927a09034b",
+		"name": "Veto",
+		"role": "Sentinelle",
+		"color": "#1a5d65",
+		"icon": "agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b.png"
+	},
+	{
+		"uuid": "efba5359-4016-a1e5-7626-b1ae76895940",
+		"name": "Vyse",
+		"role": "Sentinelle",
+		"color": "#492280",
+		"icon": "agents/efba5359-4016-a1e5-7626-b1ae76895940.png"
+	}
+]
