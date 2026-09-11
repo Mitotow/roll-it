@@ -1,0 +1,38 @@
+name: Deploy via FTP
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "25"
+
+            - name: Install dependencies
+              run: npm install
+
+            - name: Sync Data
+              run: npm run sync:valorant
+
+            - name: Build project
+              run: npm run build
+
+            - name: Deploy via SFTP
+              uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+              with:
+                  server: ${{ secrets.FTP_URL }}
+                  username: ${{ secrets.FTP_USR }}
+                  password: ${{ secrets.FTP_PWD }}
+                  local-dir: ./build/
+                  server-dir: ${{ vars.FTP_SERVER_DIR }}
+                  protocol: ftps
+                  security: strict
