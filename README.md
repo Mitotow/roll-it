@@ -26,6 +26,22 @@ npm run dev        # http://localhost:5173
 Le build est un dossier de fichiers statiques : il se sert avec n'importe quel serveur de fichiers,
 sans Node côté serveur.
 
+## Déploiement sur Apache (Infomaniak)
+
+Téléverser **le contenu** de `build/` à la racine web du site.
+
+`adapter-static` produit des fichiers plats — `roue.html`, `valorant.html` — et non
+`roue/index.html`. Une requête sur `/roue` ne correspond donc à aucun fichier ni dossier, et Apache
+répond 404. [`static/.htaccess`](static/.htaccess) règle le problème en réécrivant `/roue` vers
+`/roue.html`, et ajoute cache, compression et en-têtes de sécurité.
+
+Ce fichier est dans `static/` et non dans `build/` : `npm run build` régénère entièrement `build/`,
+ce qui l'effacerait. SvelteKit recopie `static/` à la racine du build, fichiers cachés compris.
+
+Si le site renvoie une **erreur 500** après le dépôt, commenter les deux directives `Options` en
+tête du `.htaccess` : elles supposent `AllowOverride Options`, que tous les mutualisés n'accordent
+pas. Elles sont facultatives, la réécriture fonctionne sans.
+
 ## Le hasard
 
 Deux sources interchangeables, réglables depuis chaque page :

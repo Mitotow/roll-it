@@ -1,0 +1,130 @@
+# ROLL·IT — configuration Apache pour l'export statique.
+#
+# Ce fichier vit dans `static/` et non dans `build/` : le dossier de build est
+# entièrement régénéré à chaque `npm run build`, ce qui effacerait le fichier.
+# Tout le contenu de `static/` est recopié à la racine du build.
+#
+# Problème résolu : `adapter-static` écrit des fichiers PLATS — `roue.html`,
+# `valorant.html` — et non `roue/index.html`. Une requête sur /roue ne correspond
+# donc à aucun fichier ni dossier, et Apache répond 404.
+
+# ---------------------------------------------------------------------------
+# Négociation de contenu
+# ---------------------------------------------------------------------------
+# EN CAS D'ERREUR 500 : commenter les deux directives `Options` de ce bloc.
+# Elles exigent que l'hébergeur autorise `AllowOverride Options`, ce qui n'est
+# pas universel en mutualisé ; refusées, elles font échouer tout le fichier.
+# Elles sont purement défensives — la réécriture plus bas fonctionne sans elles.
+#
+# MultiViews servirait /roue depuis roue.html tout seul, mais il est désactivé
+# sur la plupart des hébergements mutualisés — et quand il est actif, il court-
+# circuite les règles ci-dessous de façon imprévisible. On le neutralise pour
+# que le comportement ne dépende que de ce fichier.
+<IfModule mod_negotiation.c>
+	Options -MultiViews
+</IfModule>
+
+# Pas de listing des dossiers /weapons et /agents.
+Options -Indexes
+
+DirectoryIndex index.html
+
+# ---------------------------------------------------------------------------
+# Réécriture des URL
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# Slash final retiré, pour une seule URL canonique par page. SvelteKit génère
+	# ses liens sans slash final (`trailingSlash: 'never'` par défaut) : sans cette
+	# redirection, /roue/ et /roue seraient deux URL distinctes pour la même page.
+	# La condition `!-d` épargne les vrais dossiers.
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+	# /roue -> /roue.html, uniquement si le fichier existe réellement.
+	# La dernière condition est ce qui garantit qu'une URL inexistante donne bien
+	# un 404 plutôt qu'une réécriture vers un fichier absent.
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteCond %{REQUEST_FILENAME}.html -f
+	RewriteRule ^(.+)$ /$1.html [L]
+
+	# HTTPS — à n'activer que si la redirection n'est pas déjà faite dans le
+	# Manager Infomaniak, sinon les deux se superposent.
+	# On teste X-Forwarded-Proto et non %{HTTPS} : derrière le proxy d'Infomaniak,
+	# la connexion interne est en clair, donc %{HTTPS} vaut toujours "off" et la
+	# règle bouclerait indéfiniment.
+	# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+	# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Cache
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+	# Les fichiers de _app/immutable/ portent une empreinte du contenu dans leur
+	# nom : un changement produit un nouveau nom. Ils peuvent donc être gardés
+	# indéfiniment.
+	<FilesMatch "\.(js|css)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+
+	# Le HTML, lui, garde un nom fixe et référence les bundles du moment. Il ne
+	# doit jamais être servi depuis le cache, sans quoi un déploiement resterait
+	# invisible et pointerait vers des bundles supprimés.
+	<FilesMatch "\.html$">
+		Header set Cache-Control "public, max-age=0, must-revalidate"
+	</FilesMatch>
+
+	# Les icônes d'armes et d'agents ont un nom stable (leur uuid) mais leur
+	# contenu peut changer après un `npm run sync:valorant`. Une journée de cache,
+	# avec revalidation ensuite.
+	<FilesMatch "\.(png|jpe?g|gif|webp|avif|svg|ico)$">
+		Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+	</FilesMatch>
+
+	# En-têtes de sécurité usuels.
+	Header set X-Content-Type-Options "nosniff"
+	Header set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set X-Frame-Options "SAMEORIGIN"
+
+	# Pas de Content-Security-Policy ici : SvelteKit insère un script inline pour
+	# amorcer l'hydratation, qu'une politique `script-src 'self'` bloquerait — le
+	# site s'afficherait sans être interactif. Une CSP se configure du côté de
+	# SvelteKit (`kit.csp`), qui sait alors émettre les hash correspondants.
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Compression
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+	AddOutputFilterByType DEFLATE application/javascript application/json
+	AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Types MIME
+# ---------------------------------------------------------------------------
+<IfModule mod_mime.c>
+	AddType application/json .json
+	AddType image/svg+xml .svg
+	AddType image/avif .avif
+	AddType image/webp .webp
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Divers
+# ---------------------------------------------------------------------------
+# Apache interdit déjà l'accès aux fichiers .ht* par défaut ; explicite ici au
+# cas où la configuration du serveur aurait été allégée.
+<FilesMatch "^\.ht">
+	Require all denied
+</FilesMatch>
+
+# Aucune page 404 n'est générée par l'export statique : Apache affiche la sienne.
+# Pour une page aux couleurs du site, déposer un 404.html dans `static/` et
+# décommenter la ligne suivante.
+# ErrorDocument 404 /404.html
