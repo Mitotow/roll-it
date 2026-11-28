@@ -107,6 +107,30 @@ export function seededSource(seed: string, skip = 0): RandomSource {
 	return makeSource(draw32);
 }
 
+/**
+ * Source seedée qui compte les pas réellement consommés.
+ *
+ * Nécessaire dès qu'une seule action utilisateur tire plusieurs valeurs — un tirage
+ * d'équipe, par exemple : le nombre de pas dépend de la répartition tirée, et seul ce
+ * compteur permet de reprendre la séquence exactement là où elle s'est arrêtée.
+ *
+ * Le comptage porte sur les appels au générateur sous-jacent, et non sur les appels de
+ * méthode : `nextInt` peut en consommer plusieurs lorsqu'il rejette un tirage biaisé.
+ */
+export function seededBatch(seed: string, skip = 0): { source: RandomSource; consumed(): number } {
+	const draw32 = mulberry32(xmur3(seed)());
+	for (let i = 0; i < skip; i++) draw32();
+
+	let consumed = 0;
+	return {
+		source: makeSource(() => {
+			consumed++;
+			return draw32();
+		}),
+		consumed: () => consumed
+	};
+}
+
 /* -------------------------------------------------------------------------- */
 /* Génération de seed                                                          */
 /* -------------------------------------------------------------------------- */

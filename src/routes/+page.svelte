@@ -25,12 +25,12 @@
 
 	<a class="card" href="{base}/valorant">
 		<span class="icon" aria-hidden="true">🔫</span>
-		<h2>Arme Valorant</h2>
+		<h2>Tirage Valorant</h2>
 		<p>
-			Toutes les armes du jeu défilent, la bande ralentit et s’arrête sur la tienne. Mode Gun Round
-			inclus.
+			Une arme (mode Gun Round inclus), un agent, éventuellement d’un rôle précis, ou toute une
+			équipe : un agent par joueur, avec des rôles minimums garantis.
 		</p>
-		<span class="go">Tirer une arme →</span>
+		<span class="go">Lancer un tirage →</span>
 	</a>
 </div>
 

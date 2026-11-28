@@ -1,4 +1,5 @@
-import { cryptoSource, generateSeed, seededSource } from '$lib/random';
+import { cryptoSource, generateSeed, seededBatch, seededSource } from '$lib/random';
+import type { RandomSource } from '$lib/random';
 import { persisted } from '$lib/storage.svelte';
 
 export type RngMode = 'crypto' | 'seed';
@@ -76,5 +77,25 @@ export const rng = {
 
 	drawInt(maxExclusive: number): DrawResult<number> {
 		return draw((source) => source.nextInt(maxExclusive));
+	},
+
+	/**
+	 * Exécute une action consommant PLUSIEURS valeurs — un tirage d'équipe, par exemple.
+	 *
+	 * La source reste valable pendant tout l'appel, et le compteur avance du nombre de
+	 * pas réellement consommés. C'est ce qui distingue cette méthode de `drawInt`
+	 * appelée en boucle : celle-ci recréerait la séquence à chaque appel, et le nombre
+	 * de pas, variable selon le chemin emprunté, ne serait plus comptabilisé exactement.
+	 */
+	drawBatch<T>(use: (source: RandomSource) => T): DrawResult<T> {
+		if (mode.value === 'crypto') {
+			return { value: use(cryptoSource()), seed: null, drawIndex: null };
+		}
+
+		const drawIndex = drawCount.value;
+		const batch = seededBatch(seed.value, drawIndex);
+		const value = use(batch.source);
+		drawCount.value = drawIndex + batch.consumed();
+		return { value, seed: seed.value, drawIndex };
 	}
 };

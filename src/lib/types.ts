@@ -13,7 +13,7 @@ export interface Wheel {
 	removeWinner: boolean;
 }
 
-export type DrawSource = 'wheel' | 'weapon' | 'agent';
+export type DrawSource = 'wheel' | 'weapon' | 'agent' | 'team';
 
 export interface Draw {
 	id: string;
@@ -45,6 +45,12 @@ export interface Weapon extends ReelItem {
 export interface Agent extends ReelItem {
 	role: string;
 	color: string;
+}
+
+/** Un joueur et l'agent qui lui a été attribué. */
+export interface TeamSlot {
+	player: string;
+	agent: Agent;
 }
 
 export function uid(): string {

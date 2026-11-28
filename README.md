@@ -1,7 +1,7 @@
 # ROLL·IT
 
 Site statique local pour trancher au hasard : une roue de la fortune personnalisable et un
-randomiseur d'armes Valorant.
+randomiseur Valorant (armes, agents, compositions d'équipe).
 
 SvelteKit 2 · Svelte 5 (runes) · TypeScript · `adapter-static`.
 
@@ -95,22 +95,51 @@ prennent des valeurs par défaut.
 ## Données Valorant
 
 `npm run sync:valorant` interroge [valorant-api.com](https://valorant-api.com), écrit
-`src/lib/data/weapons.json` et télécharge les icônes dans `static/weapons/`. Ces fichiers sont
-versionnés : le site fonctionne ensuite entièrement hors-ligne. Relancer le script après une mise à
-jour du jeu suffit à récupérer les nouvelles armes.
+`src/lib/data/weapons.json` et `src/lib/data/agents.json`, et télécharge les icônes dans
+`static/weapons/` et `static/agents/`. Les JSON sont versionnés ; les icônes PNG ne le sont pas
+(`.gitignore`) : lancer le script une fois après un clone. La CI le relance avant chaque build.
+Le site déployé fonctionne ensuite entièrement hors-ligne.
 
-Le toggle **Gun Round** restreint le tirage aux **pistolets uniquement**. Désactivé, toutes les
-armes sont dans le pool, le couteau restant en option.
+La page `/valorant` propose trois onglets :
+
+- **Armes** — le toggle **Gun Round** restreint le tirage aux **pistolets uniquement**. Désactivé,
+  toutes les armes sont dans le pool, le couteau restant en option.
+- **Agents** — un agent parmi tous, ou parmi un seul rôle (Contrôleur, Duelliste…).
+- **Équipe** — un agent distinct par joueur, avec un **minimum garanti par rôle**.
+
+Le mode *sans répétition* (armes et agents) exclut les éléments déjà sortis jusqu'à épuisement du
+pool, puis repart sur un cycle neuf.
+
+### Tirage d'équipe
+
+Le tirage est **uniforme sur l'ensemble des équipes valides**, et pas seulement valide. Prendre
+d'abord les minimums puis compléter au hasard donnerait des équipes valides mais biaisées. Tirer
+avec rejet s'effondrerait sur une contrainte serrée comme « 5 contrôleurs ».
+[`src/lib/team.ts`](src/lib/team.ts) tire donc d'abord la **répartition par rôle**, pondérée par
+le nombre d'équipes qu'elle représente (produit de coefficients binomiaux), puis les agents dans
+chaque rôle, puis mélange l'ordre pour l'affectation aux joueurs.
+
+Une configuration impossible (plus de minimums que de joueurs, plus de contrôleurs demandés
+qu'il n'en existe…) est détectée par `checkFeasible`. Le bouton est alors désactivé et la raison
+affichée.
+
+Un tirage d'équipe consomme un nombre variable de valeurs aléatoires. En mode seed, il passe par
+`rng.drawBatch`, qui avance le compteur du nombre exact de pas consommés. C'est pourquoi le
+panneau affiche un **rang dans la séquence** plutôt qu'un nombre de tirages. Une composition
+complète tient sur une seule ligne d'historique.
 
 ## Structure
 
 ```
-scripts/sync-valorant.ts     synchronisation des données du jeu
-src/lib/random.ts            sources aléatoires (CSPRNG, seed)
+scripts/sync-valorant.ts     synchronisation des données du jeu (armes, agents, icônes)
+src/lib/random.ts            sources aléatoires (CSPRNG, seed, lot compté)
 src/lib/wheel.ts             géométrie de la roue — dessin ET résolution du gagnant
+src/lib/reel.ts              géométrie de la bande défilante
+src/lib/team.ts              tirage d'équipe uniforme sous contraintes de rôles
+src/lib/wheelFile.ts         import / export JSON des roues, validation
 src/lib/colors.ts            palette et contraste des libellés
 src/lib/storage.svelte.ts    état réactif persisté dans localStorage
 src/lib/stores/              roues nommées, historique, mode aléatoire
-src/lib/components/          Wheel, WeaponReel, éditeurs et panneaux
+src/lib/components/          Wheel, Reel, TeamDraw, éditeurs et panneaux
 src/routes/                  accueil, /roue, /valorant
 ```

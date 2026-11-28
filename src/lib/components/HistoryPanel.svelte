@@ -32,7 +32,9 @@
 		<ol>
 			{#each entries as draw (draw.id)}
 				<li class:in-cycle={cycleFrom !== undefined && draw.at >= cycleFrom}>
-					<span class="label">{draw.label}</span>
+					<span class="label" class:wrap={draw.source === 'team'} title={draw.label}
+						>{draw.label}</span
+					>
 					<span class="meta">
 						{time.format(draw.at)}
 						{#if draw.seed}
@@ -90,6 +92,13 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* Une composition d'équipe tronquée perdrait l'essentiel : on la laisse s'étaler. */
+	.label.wrap {
+		white-space: normal;
+		font-size: 0.85rem;
+		line-height: 1.4;
 	}
 
 	/* Marque les tirages qui excluent encore leur élément du cycle en cours. */

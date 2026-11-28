@@ -53,7 +53,9 @@
 			<button type="button" onclick={reset}>Réinitialiser</button>
 		</div>
 		<p class="count">
-			{rng.drawCount} tirage{rng.drawCount > 1 ? 's' : ''} effectué{rng.drawCount > 1 ? 's' : ''}
+			<!-- Un rang de séquence et non un nombre de tirages : un tirage d'équipe consomme
+			     plusieurs pas d'un coup. C'est ce rang que l'historique affiche après `#`. -->
+			{rng.drawCount === 0 ? 'Début de la séquence' : `Rang ${rng.drawCount} dans la séquence`}
 			{#if rng.drawCount > 0}
 				· <button type="button" class="link" onclick={() => rng.rewind()}>
 					rejouer depuis le début

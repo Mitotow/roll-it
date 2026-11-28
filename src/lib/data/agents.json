@@ -49,6 +49,13 @@
 		"icon": "agents/707eab51-4836-f488-046a-cda6bf494859.png"
 	},
 	{
+		"uuid": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04",
+		"name": "Hush",
+		"role": "Duelliste",
+		"color": "#3d2c44",
+		"icon": "agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04.png"
+	},
+	{
 		"uuid": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c",
 		"name": "Iso",
 		"role": "Duelliste",

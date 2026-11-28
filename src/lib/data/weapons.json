@@ -104,6 +104,14 @@
 		"icon": "weapons/9c82e19d-4575-0200-1a81-3eacf00cf872.png"
 	},
 	{
+		"uuid": "8db0a1bf-4a50-832a-4566-faaaa6d250ca",
+		"name": "Warden",
+		"category": "Rifle",
+		"categoryLabel": "Fusils",
+		"cost": 2900,
+		"icon": "weapons/8db0a1bf-4a50-832a-4566-faaaa6d250ca.png"
+	},
+	{
 		"uuid": "ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a",
 		"name": "Phantom",
 		"category": "Rifle",

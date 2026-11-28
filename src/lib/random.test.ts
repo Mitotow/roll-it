@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cryptoSource, generateSeed, seededSource } from './random';
+import { cryptoSource, generateSeed, seededBatch, seededSource } from './random';
 
 describe('seededSource', () => {
 	it('rejoue exactement la même suite pour une même seed', () => {
@@ -23,6 +23,48 @@ describe('seededSource', () => {
 		// C'est ce qui rend `{ seed, drawCount }` suffisant à persister.
 		const repris = Array.from({ length: 10 }, (_, i) => seededSource('roll-it', i).nextInt(1000));
 		expect(repris).toEqual(attendu);
+	});
+});
+
+describe('seededBatch', () => {
+	it('produit la même suite que seededSource', () => {
+		const attendu = Array.from({ length: 10 }, (_, i) => seededSource('batch', i).nextFloat());
+		const batch = seededBatch('batch');
+		const obtenu = Array.from({ length: 10 }, () => batch.source.nextFloat());
+		expect(obtenu).toEqual(attendu);
+	});
+
+	it('compte les pas consommés', () => {
+		const batch = seededBatch('compte');
+		for (let i = 0; i < 7; i++) batch.source.nextFloat();
+		expect(batch.consumed()).toBe(7);
+	});
+
+	it('permet de reprendre exactement là où le lot s’est arrêté', () => {
+		// C'est la propriété qui rend `drawBatch` utilisable : sans comptage exact, le
+		// tirage suivant rejouerait des valeurs déjà servies.
+		const complet = seededSource('reprise');
+		const attendu = Array.from({ length: 12 }, () => complet.nextFloat());
+
+		const batch = seededBatch('reprise');
+		const debut = Array.from({ length: 5 }, () => batch.source.nextFloat());
+		const suite = seededSource('reprise', batch.consumed());
+		const fin = Array.from({ length: 7 }, () => suite.nextFloat());
+
+		expect([...debut, ...fin]).toEqual(attendu);
+	});
+
+	it('compte aussi les pas rejetés par nextInt', () => {
+		// `nextInt` peut consommer plusieurs pas quand il rejette un tirage biaisé :
+		// compter les appels de méthode, et non les pas, décalerait la séquence.
+		const batch = seededBatch('rejets');
+		for (let i = 0; i < 50; i++) batch.source.nextInt(7);
+		expect(batch.consumed()).toBeGreaterThanOrEqual(50);
+
+		const suite = seededSource('rejets', batch.consumed());
+		const direct = seededSource('rejets');
+		for (let i = 0; i < 50; i++) direct.nextInt(7);
+		expect(suite.nextFloat()).toBe(direct.nextFloat());
 	});
 });
 
